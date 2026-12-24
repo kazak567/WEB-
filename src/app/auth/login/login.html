@@ -1,0 +1,27 @@
+<p class="subtitle">Войдите, чтобы открыть свой дневник</p>
+
+@if (message(); as m) {
+  <div class="alert alert-{{ m.type }}">{{ m.text }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="email">Email</label>
+  <input id="email" type="email" formControlName="email">
+  @if (form.controls.email; as c) {
+    @if (c.touched && c.errors?.['required']) { <small class="error">Email не может быть пустым</small> }
+    @if (c.touched && c.errors?.['email']) { <small class="error">Введите корректный email</small> }
+  }
+
+  <label for="password">Пароль</label>
+  <input id="password" type="password" formControlName="password">
+  @if (form.controls.password; as c) {
+    @if (c.touched && c.errors?.['required']) { <small class="error">Пароль не может быть пустым</small> }
+    @if (c.touched && c.errors?.['minlength']; as e) {
+      <small class="error">Минимум {{ e.requiredLength }} символов, сейчас {{ e.actualLength }}</small>
+    }
+  }
+
+  <button class="btn" type="submit" [disabled]="form.invalid">Войти</button>
+</form>
+
+<p>Нет аккаунта? <a routerLink="/registration">Зарегистрироваться</a></p>

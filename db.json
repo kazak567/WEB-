@@ -1,0 +1,11 @@
+{
+  "users": [
+    { "id": 1, "email": "demo@books.ru", "password": "123456", "name": "Артём" },
+    { "id": 2, "email": "admin@books.ru", "password": "admin123", "name": "Администратор", "role": "admin" }
+  ],
+  "books": [
+    { "id": 1, "userId": 1, "title": "Мастер и Маргарита", "author": "Михаил Булгаков", "genre": "Роман", "pages": 480, "status": "done", "currentPage": 480, "rating": 5, "quotes": "", "notes": "Перечитать летом", "addedAt": "2026-10-03" },
+    { "id": 2, "userId": 1, "title": "Пикник на обочине", "author": "А. и Б. Стругацкие", "genre": "Фантастика", "pages": 256, "status": "reading", "currentPage": 100, "rating": 0, "quotes": "", "notes": "", "addedAt": "2026-11-15" },
+    { "id": 3, "userId": 1, "title": "Дюна", "author": "Фрэнк Герберт", "genre": "Фантастика", "pages": 704, "status": "want", "currentPage": 0, "rating": 0, "quotes": "", "notes": "", "addedAt": "2026-12-01" }
+  ]
+}

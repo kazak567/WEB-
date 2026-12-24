@@ -1,0 +1,32 @@
+<p class="subtitle">Заведите читательский дневник</p>
+
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="email">Email</label>
+  <input id="email" type="email" formControlName="email" (input)="error.set('')">
+  @if (form.controls.email; as c) {
+    @if (c.touched && c.errors?.['required']) { <small class="error">Email не может быть пустым</small> }
+    @if (c.touched && c.errors?.['email']) { <small class="error">Введите корректный email</small> }
+    @if (c.errors?.['forbiddenEmail']) { <small class="error">Email уже занят</small> }
+    @if (c.pending) { <small>Проверяем email…</small> }
+  }
+
+  <label for="password">Пароль</label>
+  <input id="password" type="password" formControlName="password">
+  @if (form.controls.password.touched && form.controls.password.invalid) {
+    <small class="error">Пароль не короче 6 символов</small>
+  }
+
+  <label for="name">Имя</label>
+  <input id="name" type="text" formControlName="name">
+  @if (form.controls.name.touched && form.controls.name.invalid) {
+    <small class="error">Имя не может быть пустым</small>
+  }
+
+  <label class="check"><input type="checkbox" formControlName="agree"> Согласен с правилами</label>
+
+  <button class="btn" type="submit" [disabled]="form.invalid || form.pending">Зарегистрироваться</button>
+</form>
+
+<p>Уже есть аккаунт? <a routerLink="/login">Войти</a></p>

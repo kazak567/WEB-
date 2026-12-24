@@ -1,0 +1,27 @@
+<h1>Моя полка</h1>
+
+<div class="filters">
+  <input placeholder="Поиск по названию или автору" [ngModel]="search()" (ngModelChange)="search.set($event)">
+  <select [ngModel]="status()" (ngModelChange)="status.set($event)">
+    <option value="">Все статусы</option>
+    @for (s of statuses; track s) { <option [value]="s">{{ names[s] }}</option> }
+  </select>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else if (loading()) {
+  <p>Загрузка…</p>
+} @else {
+  <div class="shelf">
+    @for (b of filtered(); track b.id) {
+      <a class="book" [routerLink]="['/system/book', b.id]">
+        <app-book-cover [title]="b.title" [author]="b.author" [genre]="b.genre" />
+        <span>{{ names[b.status] }}</span>
+        @if (b.status === 'reading') { <small>{{ b.currentPage | progressPercent: b.pages }}%</small> }
+      </a>
+    } @empty {
+      <p>Книг не найдено. <a routerLink="/system/add">Добавить книгу</a></p>
+    }
+  </div>
+}

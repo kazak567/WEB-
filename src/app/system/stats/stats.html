@@ -1,0 +1,11 @@
+<h1>Статистика</h1>
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else {
+  <div class="stats">
+    <div class="panel">Прочитано книг <b>{{ doneCount() }}</b></div>
+    <div class="panel">Прочитано страниц <b>{{ pagesRead() }}</b></div>
+    <div class="panel">Средняя оценка <b>{{ averageRating() ? (averageRating() | number: '1.1-1') : '—' }}</b></div>
+    <div class="panel">Любимый жанр <b>{{ favoriteGenre() }}</b></div>
+  </div>
+}

@@ -1,0 +1,11 @@
+<header class="header">
+  <strong>📚 Книжная полка</strong>
+  <span>{{ today | date: 'd MMMM y' }}</span>
+  <div class="dropdown" appDropdown>
+    <button type="button">{{ name }} ▾</button>
+    <ul class="menu">
+      <li><a routerLink="/system/stats">Моя статистика</a></li>
+      <li><button type="button" (click)="onLogout()">Выйти</button></li>
+    </ul>
+  </div>
+</header>

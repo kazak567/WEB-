@@ -1,0 +1,7 @@
+<nav class="sidebar">
+  <ul>
+    @for (link of links; track link.url) {
+      <li routerLinkActive="active"><a [routerLink]="link.url">{{ link.text }}</a></li>
+    }
+  </ul>
+</nav>

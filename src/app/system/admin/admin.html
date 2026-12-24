@@ -1,0 +1,41 @@
+<h1>Панель администратора</h1>
+
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<h2>Пользователи: {{ users().length }}</h2>
+<div class="table-wrap">
+  <table>
+    <tr><th>Имя</th><th>Email</th><th>Роль</th><th>Книг</th><th>Действия</th></tr>
+    @for (u of users(); track u.id) {
+      <tr>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.role === 'admin' ? 'Администратор' : u.blocked ? 'Заблокирован' : 'Читатель' }}</td>
+        <td>{{ countBooks(u.id!) }}</td>
+        <td>
+          @if (u.role !== 'admin') {
+            <button class="btn small" type="button" (click)="toggleBlock(u)">
+              {{ u.blocked ? 'Разблокировать' : 'Заблокировать' }}
+            </button>
+            <button class="btn small danger" type="button" (click)="removeUser(u)">Удалить</button>
+          }
+        </td>
+      </tr>
+    }
+  </table>
+</div>
+
+<h2>Все книги: {{ books().length }}</h2>
+<div class="table-wrap">
+  <table>
+    <tr><th>Название</th><th>Автор</th><th>Владелец</th><th>Действия</th></tr>
+    @for (b of books(); track b.id) {
+      <tr>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ ownerName(b.userId) }}</td>
+        <td><button class="btn small danger" type="button" (click)="removeBook(b)">Удалить</button></td>
+      </tr>
+    }
+  </table>
+</div>

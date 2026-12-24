@@ -1,0 +1,39 @@
+@if (message(); as m) { <div class="alert alert-{{ m.type }}">{{ m.text }}</div> }
+
+@if (book(); as b) {
+  <h1>{{ b.title }}</h1>
+
+  @if (editing()) {
+    <app-book-form [book]="draft" (saved)="save($event)" />
+    <button class="btn" type="button" (click)="editing.set(false)">Отмена</button>
+  } @else {
+    <div class="columns">
+      <app-book-cover [title]="b.title" [author]="b.author" [genre]="b.genre" />
+      <div class="panel grow">
+        <p>{{ b.author }} · {{ b.genre }} · {{ b.pages }} стр.</p>
+        <p>Статус: <b>{{ names[b.status] }}</b></p>
+        <p class="muted">Добавлена {{ b.addedAt | date: 'd MMMM y' }}</p>
+        @if (b.rating) { <p>Оценка: {{ b.rating }} из 5</p> }
+
+        <progress max="100" [value]="b.currentPage | progressPercent: b.pages"></progress>
+        <p>{{ b.currentPage }} из {{ b.pages }} ({{ b.currentPage | progressPercent: b.pages }}%)</p>
+
+        <form #pf="ngForm" (ngSubmit)="savePage()">
+          <label for="page">Я на странице</label>
+          <input id="page" type="number" name="page" [(ngModel)]="page" required min="0" [max]="b.pages">
+          <button class="btn" type="submit" [disabled]="pf.invalid">Отметить</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Цитаты</h3>
+      <pre>{{ b.quotes || 'Пока нет' }}</pre>
+      <h3>Заметки</h3>
+      <pre>{{ b.notes || 'Пока нет' }}</pre>
+    </div>
+
+    <button class="btn" type="button" (click)="startEdit()">Изменить</button>
+    <button class="btn danger" type="button" (click)="remove()">Удалить</button>
+  }
+}

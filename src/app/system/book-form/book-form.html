@@ -1,0 +1,59 @@
+<div class="columns">
+  <form class="panel grow" #f="ngForm" (ngSubmit)="onSubmit()">
+    <label for="title">Название</label>
+    <input id="title" name="title" [(ngModel)]="book.title" #title="ngModel" required pattern=".*\S.*">
+    @if (title.touched && title.invalid) { <small class="error">Введите название</small> }
+
+    <label for="author">Автор</label>
+    <input id="author" name="author" [(ngModel)]="book.author" #author="ngModel" required pattern=".*\S.*">
+    @if (author.touched && author.invalid) { <small class="error">Введите автора</small> }
+
+    <label for="genre">Жанр</label>
+    <input id="genre" name="genre" [(ngModel)]="book.genre" #genre="ngModel" required>
+    @if (genre.touched && genre.invalid) { <small class="error">Введите жанр</small> }
+
+    <label for="pages">Количество страниц</label>
+    <input id="pages" type="number" name="pages" [(ngModel)]="book.pages" #pages="ngModel" required min="1" max="10000">
+    @if (pages.touched && pages.invalid) { <small class="error">От 1 до 10000</small> }
+
+    <label for="status">Статус</label>
+    <select id="status" name="status" [(ngModel)]="book.status">
+      @for (s of statuses; track s) { <option [value]="s">{{ names[s] }}</option> }
+    </select>
+
+    @if (book.status === BookStatus.Reading) {
+      <label for="current">Текущая страница</label>
+      <input id="current" type="number" name="currentPage" [(ngModel)]="book.currentPage" #current="ngModel"
+             required min="0" [max]="book.pages">
+      @if (current.invalid) { <small class="error">От 0 до {{ book.pages }}</small> }
+    }
+
+    @if (book.status === BookStatus.Done) {
+      <label for="rating">Оценка</label>
+      <select id="rating" name="rating" [(ngModel)]="book.rating">
+        <option [ngValue]="0">Без оценки</option>
+        @for (n of [1, 2, 3, 4, 5]; track n) { <option [ngValue]="n">{{ n }}</option> }
+      </select>
+    }
+
+    <label for="quotes">Цитаты (каждая с новой строки)</label>
+    <textarea id="quotes" name="quotes" rows="3" [(ngModel)]="book.quotes"></textarea>
+
+    <label for="notes">Заметки</label>
+    <textarea id="notes" name="notes" rows="3" [(ngModel)]="book.notes"></textarea>
+
+    <button class="btn" type="submit" [disabled]="f.invalid">{{ submitText }}</button>
+  </form>
+
+  <!-- Предпросмотр: элементы появляются по мере ввода -->
+  <aside class="panel">
+    <h3>Предпросмотр</h3>
+    <app-book-cover [title]="book.title" [author]="book.author" [genre]="book.genre" />
+    @if (book.pages) { <p>{{ book.pages }} стр.</p> }
+    @if (quoteList.length) {
+      <h3>Цитаты</h3>
+      <ul>@for (q of quoteList; track $index) { <li>{{ q }}</li> }</ul>
+    }
+    @if (book.notes) { <h3>Заметки</h3> <pre>{{ book.notes }}</pre> }
+  </aside>
+</div>
